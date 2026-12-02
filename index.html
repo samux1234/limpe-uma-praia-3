@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Limpe uma Praia — Painel do jogo</title>
+<style>
+:root{--bg:#f4f9fb;--card:#fff;--tx:#12303a;--mu:#5b7580;--pr:#0f8fb5;--ln:#d6e6ec;--ok:#2e9e5b;--wa:#e0a100;--er:#d4503f;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1c22;--card:#16292f;--tx:#e6f2f5;--mu:#93aeb7;--pr:#47c0e3;--ln:#27424b;--ok:#55c585;--wa:#f0c24a;--er:#ef7d6d}}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:32px 20px 20px;max-width:960px;margin:auto}
+h1{margin:0 0 4px;font-size:2rem}h2{margin:0 0 12px;font-size:1.3rem}h3{margin:0 0 6px;font-size:1.05rem}
+p{margin:0 0 10px}.mu{color:var(--mu)}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--ln);z-index:5;overflow-x:auto;white-space:nowrap;padding:0 12px}
+nav a{display:inline-block;padding:12px 10px;color:var(--tx);text-decoration:none;font-size:.9rem}
+nav a:hover{color:var(--pr)}
+main{max-width:960px;margin:auto;padding:0 20px 60px}
+section{padding-top:28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.c{background:var(--card);border:1px solid var(--ln);border-radius:12px;padding:14px}
+.tag{display:inline-block;font-size:.72rem;font-weight:600;padding:2px 8px;border-radius:99px;border:1px solid currentColor}
+.p1{color:var(--ok)}.p2{color:var(--wa)}.p3{color:var(--mu)}.bad{color:var(--er)}
+.wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:.88rem;background:var(--card);border:1px solid var(--ln)}
+th,td{padding:7px 9px;text-align:left;border-bottom:1px solid var(--ln);white-space:nowrap}
+th{font-size:.78rem;color:var(--mu)}
+.f{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+button{font:inherit;font-size:.85rem;padding:5px 12px;border-radius:99px;border:1px solid var(--ln);background:var(--card);color:var(--tx);cursor:pointer}
+button.on{background:var(--pr);color:#fff;border-color:var(--pr)}
+.bar{height:10px;background:var(--ln);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ok);width:0;transition:width .3s}
+label{display:block;padding:4px 0;cursor:pointer}
+ul{margin:0;padding-left:20px}li{margin:3px 0}
+.ed [contenteditable]{outline:1px dashed var(--pr);outline-offset:2px;border-radius:3px;cursor:text}
+.ed [contenteditable]:focus{background:color-mix(in srgb,var(--pr) 12%,transparent)}
+.nt{display:flex;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--ln)}
+.nt span.t{flex:1;white-space:pre-wrap}
+.nt button{padding:3px 9px}
+input.n{font:inherit;width:100%;padding:8px 10px;border-radius:8px;border:1px solid var(--ln);background:var(--card);color:var(--tx)}
+/* visual v2 */
+body{background:var(--bg)}
+header{max-width:960px;margin:16px auto 0;padding:32px 28px;border-radius:20px;background:linear-gradient(135deg,#0b7aa0,#25b3a0);color:#fff;width:calc(100% - 24px)}
+header h1{font-size:2.2rem;color:#fff}header .mu{color:rgba(255,255,255,.85)}
+header button{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.5)}
+header button.on{background:#fff;color:#0b7aa0}
+nav{margin:12px auto 0;max-width:960px;border:1px solid var(--ln);border-radius:99px;padding:4px 8px;top:calc(env(safe-area-inset-top,0px) + 6px);box-shadow:0 2px 10px rgba(0,0,0,.08);width:calc(100% - 24px)}
+nav a{border-radius:99px;padding:8px 12px}nav a:hover{background:var(--ln)}
+main{counter-reset:s;padding:0 12px 60px}
+section{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:20px;margin-top:18px}
+section h2{display:flex;align-items:center;gap:10px;font-size:1.35rem;margin-bottom:16px;padding-bottom:10px;border-bottom:2px solid var(--ln)}
+section h2::before{counter-increment:s;content:counter(s);flex:none;width:30px;height:30px;border-radius:50%;background:var(--pr);color:#fff;font-size:.9rem;display:grid;place-items:center}
+section h3{color:var(--pr)}
+section .c{background:var(--bg);box-shadow:none}
+section h3.bad{color:var(--er)}section h3.p2{color:var(--wa)}section h3.p1{color:var(--ok)}
+.wrap{border:1px solid var(--ln);border-radius:12px}
+table{border:0;background:transparent}
+th{background:var(--bg);position:sticky;top:0}
+tbody tr:nth-child(even) td,table tr:nth-child(even) td{background:color-mix(in srgb,var(--bg) 70%,transparent)}
+tr:last-child td{border-bottom:0}
+button:hover{border-color:var(--pr)}
+.grid{gap:14px}
+@media(max-width:600px){section{padding:14px}header{padding:22px 18px}header h1{font-size:1.7rem}}
+section{position:relative}section h2{padding-right:46px}
+.plus{position:absolute;top:18px;right:18px;width:34px;height:34px;border-radius:50%;padding:0;font-size:1.4rem;line-height:1;background:var(--pr);color:#fff;border-color:var(--pr)}
+.sn{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:16px}.sn:empty{display:none}
+.note{background:color-mix(in srgb,var(--wa) 18%,var(--card));border:1px solid var(--ln);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.nt2{min-height:56px;white-space:pre-wrap;outline:none}.nt2:empty::before{content:attr(data-ph);color:var(--mu)}
+.note .row{display:flex;justify-content:space-between}
+body.locked>*:not(#lock){display:none}
+#lock{display:none;min-height:80vh;place-items:center;padding:20px}body.locked #lock{display:grid}
+#onl{font-size:.9rem;color:rgba(255,255,255,.9)}
+.pp{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;font-size:.8rem;font-weight:700;color:#fff;border:2px solid #fff;margin-left:2px}
+</style>
+</head>
+<body>
+<header>
+<h1>🏖️ Limpe uma Praia</h1>
+<p class="mu">Simulador cooperativo de limpeza para Roblox · GDD v1.0 · pré-produção (foco no MVP)</p>
+<p>Limpe uma praia inteira, acompanhe a maré, separe o lixo e veja o lugar ganhar vida.</p>
+<div class="ctl f" style="align-items:center"><button id="em" hidden>✏️ Modo edição</button><button id="rs" hidden>↺ Restaurar tudo</button><span id="st" class="mu">Conectando…</span></div>
+<div id="onl" class="ctl f" style="margin:6px 0 0;align-items:center"></div>
+</header>
+<nav>
+<a href="#visao">Visão</a><a href="#loop">Loop</a><a href="#zonas">Zonas</a><a href="#itens">Itens</a><a href="#eco">Economia</a><a href="#hud">HUD</a><a href="#modelagem">Modelagem</a><a href="#roadmap">Roadmap</a><a href="#falta">O que falta</a>
+</nav>
+<main>
+
+<section id="visao"><h2>Visão geral</h2>
+<div class="grid">
+<div class="c"><h3>Gênero</h3>Simulador incremental de limpeza, com co-op leve.</div>
+<div class="c"><h3>Plataformas</h3>Celular (prioridade), PC e console.</div>
+<div class="c"><h3>Público</h3>Jovens e famílias, Brasil e exterior.</div>
+</div>
+<h3 style="margin-top:16px">5 pilares</h3>
+<div class="grid">
+<div class="c"><b>1. Praia viva</b><br>Limpar muda o ambiente: água clareia, areia limpa.</div>
+<div class="c"><b>2. A maré dá o ritmo</b><br>Traz lixo novo e itens raros.</div>
+<div class="c"><b>3. Separar e reciclar</b><br>Plástico, vidro e metal dão profundidade.</div>
+<div class="c"><b>4. Cooperação leve</b><br>Jogar junto ajuda, ninguém é obrigado.</div>
+<div class="c"><b>5. Celular primeiro</b><br>Tudo funciona com o polegar.</div>
+</div></section>
+
+<section id="loop"><h2>Loop e mecânicas</h2>
+<div class="grid">
+<div class="c"><h3>Curto (segundos)</h3>Achar lixo → coletar → ver o balde encher.</div>
+<div class="c"><h3>Médio (minutos)</h3>Encher o balde → posto de reciclagem → separar → dinheiro → melhorias.</div>
+<div class="c"><h3>Longo (sessões)</h3>Limpar zona até a meta → desbloquear a próxima.</div>
+<div class="c"><h3>Maré</h3>A cada ciclo, lixo novo e chance de raros. Depois que baixa, raros/épicos/lendários ×1,5 por 60 s.</div>
+</div>
+<h3 style="margin-top:16px">Ferramentas</h3>
+<div class="wrap"><table><tr><th>Ferramenta</th><th>Custo</th><th>Efeito</th></tr>
+<tr><td>Mão</td><td>Grátis</td><td>1 item por ação, alcance curto</td></tr>
+<tr><td>Pegador</td><td>200</td><td>Alcance +50% e coleta mais rápida</td></tr>
+<tr><td>Peneira</td><td>800</td><td>Revela itens enterrados na areia</td></tr>
+<tr><td>Aspirador</td><td>3.000 (ou passe)</td><td>Coleta vários itens em área pequena</td></tr>
+<tr><td>Detector de metais</td><td>10.000 ou 50% da praia limpa</td><td>Revela metal e especiais enterrados</td></tr></table></div>
+<p style="margin-top:10px"><b>Outros sistemas:</b> balde (50 vagas iniciais), separação com bônus de +25% (balde misturado −10%), missão “recado na garrafa” (uma ativa por vez), mutirão (meta compartilhada do servidor), servidor autoritativo.</p>
+</section>
+
+<section id="zonas"><h2>Zonas da praia</h2>
+<div class="wrap"><table><tr><th>Zona</th><th>Mult.</th><th>Comum</th><th>Incomum</th><th>Raro</th><th>Épico</th><th>Lendário</th><th>Média/item</th><th>Desbloqueio</th></tr>
+<tr><td>Calçadão</td><td>1x</td><td>75%</td><td>22%</td><td>3%</td><td>0%</td><td>0%</td><td>≈3</td><td>Inicial</td></tr>
+<tr><td>Areia</td><td>1,3x</td><td>60%</td><td>27%</td><td>10%</td><td>2,8%</td><td>0,2%</td><td>≈10</td><td>80% do calçadão</td></tr>
+<tr><td>Rochas</td><td>1,8x</td><td>50%</td><td>28%</td><td>15%</td><td>6%</td><td>1%</td><td>≈24</td><td>80% da areia</td></tr>
+<tr><td>Mangue</td><td>2,5x</td><td>40%</td><td>28%</td><td>18%</td><td>10%</td><td>4%</td><td>≈65</td><td>80% das rochas</td></tr></table></div>
+<p class="mu" style="margin-top:8px">Futuro: uma ilha como zona final.</p></section>
+
+<section id="itens"><h2>Catálogo de itens (29)</h2>
+<div class="f" id="fr"></div>
+<div class="wrap"><table id="tb"><thead><tr><th>ID</th><th>Item</th><th>Categoria</th><th>Raridade</th><th>Valor</th><th>Vagas</th><th>Zonas</th><th>Origem</th></tr></thead><tbody></tbody></table></div>
+<p class="mu" style="margin-top:8px">Valor final = base × mult. da zona × (1 + upgrades) × (1 + separação), arredondado para baixo no servidor.</p></section>
+
+<section id="eco"><h2>Economia e upgrades</h2>
+<div class="grid">
+<div class="c"><h3>Raridades</h3>Comum 2 · Incomum 6 · Raro 20 · Épico 80 · Lendário 300</div>
+<div class="c"><h3>Balde</h3>+10 vagas/nível, custo 100 × 1,5^(n−2), até nível 10 (2.560).</div>
+<div class="c"><h3>Velocidade</h3>+10%/nível, 120 × 1,6^(n−2), nível 10.</div>
+<div class="c"><h3>Alcance</h3>+0,5 stud/nível, 150 × 1,6^(n−2), nível 8.</div>
+<div class="c"><h3>Valor de venda</h3>+5%/nível, 200 × 1,7^(n−2), nível 10.</div>
+<div class="c"><h3>Gemas</h3>Épico: 10% de 1 gema. Lendário: 1 garantida.</div>
+</div>
+<h3 style="margin-top:16px">Metas de teste</h3>
+<ul><li>Primeiro balde cheio no calçadão rende ~170 e paga o pegador.</li><li>Liberar a areia: 10 a 15 min de jogo ativo.</li><li>3 min sem upgrade → baixar custos. Tudo comprado em menos de 1 min → subir.</li><li>Conferir se itens de 2 e 3 vagas enchem o balde rápido demais.</li></ul></section>
+
+<section id="hud"><h2>HUD (versão 3)</h2>
+<div class="grid">
+<div class="c">1. Dinheiro e gemas</div><div class="c">2. Faixa da praia (4 zonas + %)</div><div class="c">3. Maré (medidor + contagem)</div><div class="c">4. Botões: loja, catálogo, missões, mutirão</div><div class="c">5. Recado na garrafa</div><div class="c">6. Balde (barra vertical)</div><div class="c">7. Ferramentas em arco</div><div class="c">8. Separar (plástico, vidro, metal)</div></div>
+<p style="margin-top:10px" class="mu">Cantos inferiores livres para joystick e pulo. Cores fixas: verde progresso, amarelo balde, azul seleção e maré.</p></section>
+
+<section id="modelagem"><h2>Lista de modelagem</h2>
+<p class="mu">Marque o que já está pronto. O progresso fica só nesta tela (não é salvo).</p>
+<div class="f" id="pf"></div>
+<div class="bar"><i id="pb"></i></div><p id="pt" class="mu" style="margin-top:4px"></p>
+<div class="grid" id="ml"></div></section>
+
+<section id="roadmap"><h2>Roadmap</h2>
+<div class="grid">
+<div class="c"><h3>1. MVP</h3>Uma zona, coleta, balde, posto, venda, 3 ferramentas, HUD básico.</div>
+<div class="c"><h3>2. Alfa</h3>Quatro zonas, maré, separação, missões, salvamento.</div>
+<div class="c"><h3>3. Beta</h3>Mutirão, catálogo, VFX, áudio, balanceamento.</div>
+<div class="c"><h3>4. Lançamento</h3>Monetização, eventos, otimização, retenção.</div></div>
+<h3 style="margin-top:16px">Próximos passos</h3>
+<ul><li>Fechar o escopo do MVP</li><li>Protótipo no Studio (coleta, balde, posto)</li><li>HUD para celular</li><li>Tabela completa de itens e valores</li><li>Primeiro playtest da economia</li></ul></section>
+
+<section id="falta"><h2>O que ainda falta e pontos para melhorar</h2>
+<div class="grid">
+<div class="c"><h3 class="bad">Inconsistências nos documentos</h3><ul>
+<li>MVP do GDD tem 1 zona, mas a lista de modelagem já prevê 4 zonas completas.</li>
+<li>O calçadão cita “papel”, mas não existe item de papel no catálogo.</li>
+<li>O mangue fala de itens “orgânicos”, mas só há 3 categorias (plástico, vidro, metal) mais especial.</li>
+<li>MVP pede 3 ferramentas; o kit mínimo de modelagem só lista pegador e peneira (mais a mão).</li></ul></div>
+<div class="c"><h3 class="p2">Ainda não definido</h3><ul>
+<li>Preço de pacotes, passes e gemas em Robux</li>
+<li>Tabela de missões e metas do mutirão</li>
+<li>Conteúdo da recompensa diária</li>
+<li>Qual jogo é o “Corte uma árvore” de referência</li>
+<li>Licença de áudio e assets externos</li></ul></div>
+<div class="c"><h3 class="p1">Ideias para melhorar</h3><ul>
+<li>Adicionar itens de papel e orgânicos para dar identidade ao calçadão e ao mangue</li>
+<li>Mais itens comuns por zona para variar o chão</li>
+<li>Testar o teto de lixo ativo em celular fraco antes de modelar mais</li>
+<li>Prototipar maré e separação cedo: são o diferencial do jogo</li></ul></div>
+</div></section>
+
+</main>
+<script>
+const R="Comum,Incomum,Raro,Épico,Lendário".split(",");
+const D=`C01|Tampinha de garrafa|Plástico|0|2|1|Cal, Are|Chão
+C02|Canudo|Plástico|0|2|1|Cal, Are|Chão
+C03|Embalagem de salgadinho|Plástico|0|2|1|Cal, Are|Chão
+C04|Colher descartável|Plástico|0|2|1|Cal, Are, Roc|Chão
+C05|Copo descartável|Plástico|0|2|1|Cal, Are|Chão
+C06|Caco de vidro polido|Vidro|0|2|1|Are, Roc|Enterrado
+C07|Tampa de lata|Metal|0|2|1|Cal, Are, Roc|Chão
+U01|Garrafa PET|Plástico|1|6|1|Todas|Chão
+U02|Lata de refrigerante|Metal|1|6|1|Cal, Are, Roc|Chão
+U03|Sacola plástica|Plástico|1|6|1|Are, Roc, Man|Chão
+U04|Chinelo perdido|Plástico|1|6|1|Are, Man|Maré
+U05|Garrafa de vidro|Vidro|1|6|1|Cal, Are, Roc|Chão
+U06|Pazinha de brinquedo quebrada|Plástico|1|6|1|Are|Enterrado
+U07|Pote de sorvete|Plástico|1|6|1|Cal, Are|Chão
+R01|Garrafa de vidro antiga|Vidro|2|20|1|Are, Roc|Enterrado
+R02|Boia furada|Plástico|2|20|2|Are, Roc, Man|Maré
+R03|Óculos de sol esquecido|Plástico|2|20|1|Are|Chão
+R04|Chave enferrujada|Metal|2|20|1|Roc, Man|Enterrado
+R05|Balde de metal velho|Metal|2|20|2|Roc|Chão
+R06|Garrafa com recado|Especial|2|20|1|Are, Roc, Man|Maré
+E01|Rede de pesca|Plástico|3|80|2|Roc, Man|Maré
+E02|Âncora enferrujada|Metal|3|80|3|Roc, Man|Enterrado
+E03|Pneu velho|Plástico|3|80|3|Roc, Man|Maré
+E04|Cadeira de praia quebrada|Metal|3|80|2|Are, Roc|Chão
+E05|Moeda antiga|Especial|3|80|1|Are, Roc, Man|Enterrado
+L01|Baú do tesouro|Especial|4|300|2|Roc, Man|Enterrado
+L02|Ânfora antiga|Especial|4|300|2|Roc, Man|Maré
+L03|Garrafa de navio com mapa|Especial|4|300|1|Man|Maré
+L04|Relógio de bolso dourado|Especial|4|300|1|Are, Roc, Man|Enterrado`.split("\n").map(l=>l.split("|"));
+let rf=-1;
+const fr=document.getElementById("fr");
+["Todas",...R].forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;b.onclick=()=>{rf=i-1;draw()};b.dataset.i=i-1;fr.appendChild(b)});
+function draw(){
+ fr.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.i===rf));
+ const tb=document.querySelector("#tb tbody");tb.innerHTML="";
+ D.filter(r=>rf<0||+r[3]===rf).forEach(r=>{const t=document.createElement("tr");
+  [r[0],r[1],r[2],R[r[3]],r[4],r[5],r[6],r[7]].forEach(v=>{const d=document.createElement("td");d.textContent=v;t.appendChild(d)});tb.appendChild(t)});
+}
+draw();
+const M=[
+["Lobby",[["Terreno do lobby",1],["Plataforma de spawn",1],["Píer de madeira",1],["Barco de entrada",1],["Cabana da loja",1],["Limites do lobby",1],["Horizonte e mar",1],["Quiosque do catálogo",2],["Torre de salva-vidas",2],["Painel do mutirão",2],["Vitrine de ferramentas",2],["Troféu de conquistas",3]]],
+["Lobby: decoração e NPCs",[["Palmeiras e coqueiros",1],["Guarda-sóis",1],["Pedras e conchas",1],["Placas direcionais",1],["Lixeiras de exemplo",1],["Salva-vidas guia (NPC)",2],["Vendedor da loja (NPC)",2],["Cadeiras e bancos",2],["Postes e lanternas",2],["Bandeirinhas, barcos, quadra",3]]],
+["Zona 1: Calçadão",[["Módulos de calçada",1],["Mureta e grade",1],["Postes de luz",1],["Bancos",1],["Lixeiras públicas",1],["Escada de acesso",1],["Placa de zona",1],["Quiosque",2],["Bicicletário",3]]],
+["Zona 2: Areia",[["Dunas (terrain)",1],["Guarda-sóis e toalhas",2],["Castelos de areia",2],["Rede de vôlei",2],["Torre de salva-vidas",2],["Barco encalhado",2],["Arbustos de duna",2],["Caixas de isopor e cestas",3]]],
+["Zona 3: Rochas",[["Rochas grandes",2],["Rochas pequenas",2],["Poças de maré",2],["Algas e cracas",3],["Conchas grandes",3],["Pequeno farol",3],["Cordas e estacas",3]]],
+["Zona 4: Mangue",[["Árvores de mangue",2],["Passarelas",2],["Troncos e raízes",2],["Lama e margem",2],["Portões e fita de bloqueio",2],["Vitórias-régias",3]]],
+["Mar e horizonte",[["Água (turva e clara)",1],["Faixa de espuma",1],["Boias de sinalização",2],["Barcos distantes",3],["Ilha ao fundo",3]]],
+["Posto de reciclagem",[["Estrutura do posto",1],["Lixeiras de separação",1],["Caixa especial",1],["Balança ou esteira",2],["Painel de preços",2],["Versões por zona",2]]],
+["Lixo (família P1)",[["Tampinha, canudo, embalagem",1],["Copo e tampa de lata",1],["Garrafa PET e lata",1],["Garrafa de vidro",1],["Pote de sorvete",1]]],
+["Lixo (P2 e P3)",[["Colher, caco de vidro, sacola",2],["Chinelo e pazinha",2],["Raros R01 a R06",2],["Épicos E01 a E05",2],["Lendários L01 a L04",3]]],
+["Enterrados e marcadores",[["Montinho de areia com brilho",1],["Marcador do detector",2],["Brilho de raridade",2]]],
+["Ferramentas e balde",[["Pegador",1],["Peneira",1],["Balde (3 estados)",1],["Aspirador",2],["Detector de metais",2],["Skins de ferramentas",3]]],
+["Maré e ambiente",[["Areia molhada e linha da maré",1],["Espuma e onda",1],["Detritos da maré",2],["Manchas de sujeira (decals)",2],["Variações de água",2],["Fauna decorativa",3]]],
+["Guias 3D",[["Seta até o posto",1],["Placas de zona",1],["Barreiras de bloqueio",1],["Portal de saída ao lobby",1]]],
+["Cosméticos e futuro",[["Chapéu, óculos, colete, botas, mochila",3],["Robô aspirador",3],["Trator de praia",3],["Barco coletor",3],["Decoração sazonal",3]]]
+];
+const done=new Set();let pf=0;
+const pfe=document.getElementById("pf");
+["Todas","P1 (MVP)","P2 (Alfa)","P3 (Beta)"].forEach((n,i)=>{const b=document.createElement("button");b.textContent=n;b.dataset.i=i;b.onclick=()=>{pf=i;ml()};pfe.appendChild(b)});
+function ml(){
+ pfe.querySelectorAll("button").forEach(b=>b.classList.toggle("on",+b.dataset.i===pf));
+ const w=document.getElementById("ml");w.innerHTML="";let tot=0,ok=0;
+ M.forEach((g,gi)=>{const c=document.createElement("div");c.className="c";const h=document.createElement("h3");h.textContent=g[0];c.appendChild(h);let n=0;
+  g[1].forEach((it,ii)=>{if(pf&&it[1]!==pf)return;n++;const k=gi+"-"+ii;tot++;if(done.has(k))ok++;
+   const l=document.createElement("label");const cb=document.createElement("input");cb.type="checkbox";cb.checked=done.has(k);
+   cb.onchange=()=>{cb.checked?done.add(k):done.delete(k);ml();if(window.saveChecks)saveChecks()};
+   const s=document.createElement("span");s.className="tag p"+it[1];s.textContent="P"+it[1];
+   l.append(cb," ",it[0]+" ",s);c.appendChild(l)});
+  if(n)w.appendChild(c)});
+ document.getElementById("pb").style.width=(tot?ok/tot*100:0)+"%";
+ document.getElementById("pt").textContent=ok+" de "+tot+" assets prontos";
+}
+ml();
+</script>
+<script>
+(async()=>{
+const st=document.getElementById('st'),em=document.getElementById('em'),rs=document.getElementById('rs');
+const els=[],orig=[],cur={};
+const hs=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h.toString(36)};
+const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);const ns=[];
+while(w.nextNode()){const n=w.currentNode;if(n.nodeValue.trim()&&!n.parentElement.closest('script,nav,button,label,#tb,#ml,#fr,#pf,#pt,#nt,.ctl'))ns.push(n)}
+ns.forEach((n,i)=>{let p=n.parentElement;if(!p.matches('h1,h2,h3,th,td,b')){const s=document.createElement('span');n.replaceWith(s);s.appendChild(n);p=s}
+els.push(p);orig.push(p.textContent);p.dataset.eid=i+'_'+hs(p.textContent)});
+let db=null,u=null;
+try{u=await claude.use('user')}catch(e){}
+try{db=await claude.use('db')}catch(e){}
+if(!db){st.textContent='Somente leitura: abra o site logado para editar ao vivo.';return}
+st.textContent='🟢 Ao vivo';em.hidden=false;
+(async()=>{try{const room=await claude.use('room');if(!room)return;const me=u?await u.me():{};
+await room.presence({n:me.name||'Alguém',c:me.color||'#0f8fb5'});
+const o=document.getElementById('onl');
+const draw=()=>{o.textContent='';const ps=room.peers();const l=document.createElement('span');l.textContent='Online agora ('+ps.length+'):';o.appendChild(l);
+ps.forEach(q=>{const nm=String(q.presence.n||'Alguém'),cl=String(q.presence.c||'');const d=document.createElement('span');d.className='pp';d.style.background=/^#[0-9a-f]{6}$/i.test(cl)?cl:'#0b7aa0';d.textContent=nm.charAt(0).toUpperCase();d.title=nm+(q.isMe?' (você)':'');o.appendChild(d)})};
+room.onPeers(draw);draw()}catch(e){}})();
+let on=false,arm=0;const RT='↺ Restaurar tudo';
+rs.onclick=async()=>{if(!arm){arm=1;rs.textContent='Clique de novo para confirmar';setTimeout(()=>{arm=0;rs.textContent=RT},4000);return}arm=0;rs.textContent=RT;try{const s=await db.collection('edits').get();await Promise.all(s.docs.map(d=>db.doc('edits/'+d.id).delete()))}catch(x){st.textContent='Sem permissão para restaurar.'}};
+em.onclick=()=>{on=!on;rs.hidden=!on;st.textContent=on?'Editando: Esc restaura o texto selecionado':'🟢 Ao vivo';document.body.classList.toggle('ed',on);em.classList.toggle('on',on);els.forEach(e=>on?e.setAttribute('contenteditable','plaintext-only'):e.removeAttribute('contenteditable'))};
+els.forEach((e,i)=>{const id=e.dataset.eid;
+e.addEventListener('keydown',k=>{if(k.key==='Enter'){k.preventDefault();e.blur()}if(k.key==='Escape'){e.textContent=orig[i];e.blur()}});
+e.addEventListener('blur',async()=>{const t=e.textContent.trim();if(t===(cur[id]??orig[i]))return;
+try{if(t===orig[i]||!t){await db.doc('edits/'+id).delete();delete cur[id];if(!t)e.textContent=orig[i]}else await db.doc('edits/'+id).set({t})}catch(x){st.textContent='Sem permissão para editar (peça acesso de editor ao dono).';e.textContent=cur[id]??orig[i]}})});
+let to=setTimeout(()=>{st.textContent='Sem resposta do servidor.'},10000);
+db.collection('edits').onSnapshot(s=>{clearTimeout(to);const m={};s.docs.forEach(d=>{m[d.id]=d.data().t});
+els.forEach((e,i)=>{const id=e.dataset.eid;const v=typeof m[id]==='string'?m[id]:orig[i];if(typeof m[id]==='string')cur[id]=m[id];else delete cur[id];if(document.activeElement!==e&&e.textContent!==v)e.textContent=v})},()=>{st.textContent='Erro ao carregar edições.'});
+window.saveChecks=()=>db.doc('state/checks').set({k:[...done]}).catch(()=>{st.textContent='Sem permissão para marcar itens.'});
+db.doc('state/checks').onSnapshot(d=>{const x=d.data();if(x&&Array.isArray(x.k)){done.clear();x.k.forEach(k=>done.add(k));ml()}});
+const S=['💡 Ideia','🛠️ Fazendo','✅ Feito'],box={},el={};let want=null;
+const mk=id=>{const r=document.createElement('div');r.className='note';r.s=0;r.last='';
+const t=document.createElement('div');t.className='nt2';t.contentEditable='plaintext-only';t.dataset.ph='Escreva aqui…';
+t.onblur=()=>{const v=t.textContent.trim();if(!v){db.doc('notes/'+id).delete().catch(()=>{});return}if(v!==r.last)db.doc('notes/'+id).update({t:v}).catch(()=>{st.textContent='Sem permissão para escrever notas.'})};
+const row=document.createElement('div');row.className='row';
+const b=document.createElement('button');b.onclick=()=>db.doc('notes/'+id).update({s:(r.s+1)%3}).catch(()=>{});
+const x=document.createElement('button');x.textContent='✕';x.title='Remover';x.onclick=()=>db.doc('notes/'+id).delete().catch(()=>{});
+row.append(b,x);r.append(t,row);r.t=t;r.b=b;return r};
+document.querySelectorAll('main > section').forEach(sc=>{
+const c=document.createElement('div');c.className='sn';sc.appendChild(c);box[sc.id]=c;
+const b=document.createElement('button');b.className='plus';b.textContent='+';b.title='Adicionar nota nesta seção';
+b.onclick=async()=>{try{const r=await db.collection('notes').add({sec:sc.id,t:'',s:0,ts:Date.now()});if(el[r.id]){el[r.id].t.focus()}else want=r.id}catch(e){st.textContent='Sem permissão para adicionar notas.'}};
+sc.appendChild(b)});
+db.collection('notes').onSnapshot(sn=>{const seen=new Set();
+sn.docs.forEach(d=>{const n=d.data();if(!n.sec||!box[n.sec])return;seen.add(d.id);
+let r=el[d.id];if(!r){r=el[d.id]=mk(d.id);r.ts=n.ts||0;const c=box[n.sec];const nx=[...c.children].find(k=>k.ts>r.ts);c.insertBefore(r,nx||null)}
+r.s=n.s||0;r.last=n.t||'';r.b.textContent=S[r.s];
+if(document.activeElement!==r.t&&r.t.textContent!==r.last)r.t.textContent=r.last});
+Object.keys(el).forEach(id=>{if(!seen.has(id)){el[id].remove();delete el[id]}});
+if(want&&el[want]){el[want].t.focus();want=null}});
+})();
+</script>
+</body>
+</html>
